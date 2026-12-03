@@ -14,7 +14,7 @@ The rules in the README are the source of truth. Nothing here adds or changes a 
 
 ## Technical approach
 
-- `frontend/index.html` (with `frontend/style.css`) holds the page, and Bootstrap comes from a CDN.
+- `index.html` (project root) is the page; it loads `frontend/style.css`, `frontend/ui.js`, and `backend/game.js`. It sits at the root because Safari blocks pages opened from disk from loading files in a parent folder. Bootstrap comes from a CDN.
 - `backend/game.js` holds the game rules only, with no DOM code: grid, placement, firing, win, and computer AI. It exports its functions so Jest can test it.
 - `frontend/ui.js` holds the DOM rendering and click handling, and calls into `backend/game.js`.
 - `tests/` holds the Jest tests (`npm test`). The README reference check is the minimum test set.

@@ -1,7 +1,8 @@
 // ui.js — DOM rendering and click handling. All rules live in game.js.
 
 // ---- Task 4: UI state for the placement phase ----
-let humanBoard = createBoard();
+// If backend/game.js failed to load, createBoard is missing; show an error instead of hanging on "Loading…".
+let humanBoard = typeof createBoard === 'function' ? createBoard() : null;
 let shipIndex = 0;        // which ship in FLEET is being placed next
 let shipOrientation = 'H';    // 'H' or 'V', toggled by the Rotate button
 let hoverCell = null;     // {row, col} under the mouse, for the preview
@@ -120,6 +121,10 @@ function resetPlacement() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (!humanBoard) {
+    renderStatus('Error: could not load backend/game.js. Open index.html from the project root.', 'danger');
+    return;
+  }
   buildGrid($('player-grid'), { onClick: onPlayerCellClick, onHover: onPlayerCellHover });
   buildGrid($('enemy-grid')); // not interactive yet (iteration 2)
   $('rotate-btn').addEventListener('click', rotate);
