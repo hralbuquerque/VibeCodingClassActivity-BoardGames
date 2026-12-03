@@ -1,0 +1,20 @@
+body { background: #eef3f8; }
+.bg-navy { background: #0b2545; }
+
+.board { border-collapse: collapse; user-select: none; }
+.board th { width: 30px; height: 30px; text-align: center; font-size: 0.75rem; color: #6c757d; }
+.board td.cell {
+  width: 30px; height: 30px;
+  background: #cfe3f5;
+  border: 1px solid #fff;
+  cursor: pointer;
+}
+#player-grid td.cell:hover { outline: 2px solid #0b2545; }
+.board.enemy td.cell { cursor: not-allowed; }
+
+.board td.ship { background: #4a5a6a; }
+.board td.preview-ok { background: #7bc47f; }
+.board td.preview-bad { background: #e57373; }
+
+#fleet-list .placed { text-decoration: line-through; color: #adb5bd; }
+#fleet-list .current { font-weight: 600; background: #e7f1ff; }

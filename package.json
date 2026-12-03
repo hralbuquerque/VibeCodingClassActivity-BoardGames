@@ -1,0 +1,12 @@
+{
+  "name": "battleship",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Battleship board game (browser) - vibe coding class activity",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
